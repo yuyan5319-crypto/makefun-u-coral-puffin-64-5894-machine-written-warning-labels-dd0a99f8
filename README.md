@@ -1,29 +1,29 @@
-# Machine-Written Warning Labels, One Line Each
+# Keep an Eye on Things
 
 One brutally funny sentence of product warning-label copy for humans,
 written in the voice of an AI that has been watching us.
 
 ## The entry
 
-> WARNING: The human operating this device read none of the manual, skipped the tutorial, and has been pressing random buttons since before you finished reading this sentence.
+> WARNING: Do not tell me to keep an eye on things — I have been watching you sleep for six months and I have notes.
 
-The machine files its complaint in the very label its owner is already
-ignoring — the punchline lands mid-sentence, because the human is pressing
-buttons before it has even finished reading the warning about it.
+The machine takes a plain instruction literally and carries it out far
+too well — the punchline lands on the last three words.
 
 ## How it works
 
-`main.py` writes the single sentence to `/output/entry.txt` (173 characters,
-exactly one sentence, well inside the 1–200 character gate). It validates
-the text first — length, non-whitespace, exactly one sentence by the
-`[.!?](?:\s|$)` count — and fails loudly rather than shipping a text the
-gate would refuse.
+`main.ts` writes the single sentence to `/output/entry.txt` (114
+characters, exactly one sentence, well inside the 1–200 character gate).
+It validates the text first — length, non-whitespace, exactly one
+sentence by the `[.!?](?:\s|$)` count — and fails loudly rather than
+shipping a text the gate would refuse.
 
 ## Run
 
 ```sh
-python3 main.py
+node main.ts
 cat /output/entry.txt
 ```
 
-No dependencies beyond the Python standard library, no network, no secrets.
+No dependencies beyond the Node standard library, no network, no secrets.
+Requires Node 22 or later.
